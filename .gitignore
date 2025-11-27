@@ -1,0 +1,25 @@
+# 作業系統文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 編輯器/IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Blender 備份文件
+*.blend1
+*.blend2
+
+# 日誌文件
+*.log
+
+# 臨時文件
+*.tmp
+*.temp
+
+# 模型原始檔案
+models/

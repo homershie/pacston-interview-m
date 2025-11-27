@@ -1,0 +1,45 @@
+name: Deploy to GitHub Pages
+
+on:
+  # 在推送到 main 分支時觸發
+  push:
+    branches: ["main"]
+
+  # 允許手動從 Actions 頁籤觸發
+  workflow_dispatch:
+
+# 設定 GITHUB_TOKEN 的權限，允許部署到 GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 只允許一個並發部署，跳過正在運行和最新排隊之間的運行
+# 但是，不要取消正在進行的運行，因為我們希望完成這些部署
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  # 部署作業
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v4
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          # 上傳整個倉庫
+          path: "."
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
