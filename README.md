@@ -18,7 +18,7 @@ Three.js 3D 模型展示專案
 雙擊 start-server.bat
 ```
 
-然後在瀏覽器開啟：http://localhost:8000/pacston-interview-homershie.html
+然後在瀏覽器開啟：http://localhost:8000/
 
 ### 方法 2：使用 Python
 
@@ -26,7 +26,7 @@ Three.js 3D 模型展示專案
 python -m http.server 8000
 ```
 
-然後在瀏覽器開啟：http://localhost:8000/pacston-interview-homershie.html
+然後在瀏覽器開啟：http://localhost:8000/
 
 ### 方法 3：使用 Node.js
 
@@ -34,12 +34,12 @@ python -m http.server 8000
 npx http-server -p 8000
 ```
 
-然後在瀏覽器開啟：http://localhost:8000/pacston-interview-homershie.html
+然後在瀏覽器開啟：http://localhost:8000/
 
 ### 方法 4：使用 VS Code Live Server
 
 1. 安裝 "Live Server" 擴充套件
-2. 右鍵點擊 `pacston-interview-homershie.html`
+2. 右鍵點擊 `index.html`
 3. 選擇 "Open with Live Server"
 
 ---
